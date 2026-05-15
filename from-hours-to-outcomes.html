@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>From Hours to Outcomes — A Leadership Decision Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F2EB;
+    --bg-dark:#0E1A2B;
+    --bg-dark-2:#142235;
+    --ink:#10182A;
+    --ink-soft:#3A4458;
+    --muted:#6F7889;
+    --rule:#DCD4C4;
+    --rule-soft:#E7E0D2;
+    --accent:#B05D2A;
+    --accent-soft:#E8C9AE;
+    --teal:#2F5F6A;
+    --good:#3F6B45;
+    --warn:#8A5A1B;
+    --serif:'Source Serif 4', 'Source Serif Pro', Georgia, 'Times New Roman', serif;
+    --sans:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#1a1a1a;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;height:100%}
+
+  /* Deck container — a 16:9 stage sized to fit the viewport */
+  .deck{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+  .stage{
+    position:relative;
+    width:min(96vw, calc(96vh * 16/9));
+    aspect-ratio:16/9;
+    background:var(--bg);
+    box-shadow:0 30px 80px rgba(0,0,0,.45), 0 2px 0 rgba(255,255,255,.04) inset;
+    overflow:hidden;
+    border-radius:6px;
+  }
+  /* When notes are open, leave room for them under the stage */
+  body.notes-open .stage{ width:min(96vw, calc((96vh - 220px) * 16/9)); }
+
+  .slide{
+    position:absolute;inset:0;display:none;
+    padding:5.2% 6% 4.6%;
+    flex-direction:column;
+    background:var(--bg);
+    color:var(--ink);
+  }
+  .slide.active{display:flex}
+
+  /* Header strip */
+  .chrome{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;
+    color:var(--muted);text-transform:uppercase;
+    border-bottom:1px solid var(--rule-soft);
+    padding-bottom:.6rem;margin-bottom:2.2rem;
+  }
+  .chrome .sect{font-weight:600;color:var(--ink-soft)}
+  .chrome .sect .dot{color:var(--accent);margin:0 .5em}
+  .chrome .num{font-variant-numeric:tabular-nums}
+
+  /* Footer strip */
+  .footer{
+    margin-top:auto;
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:var(--sans);font-size:.72rem;letter-spacing:.16em;
+    color:var(--muted);text-transform:uppercase;
+    border-top:1px solid var(--rule-soft);
+    padding-top:.7rem;
+  }
+  .footer .mark{font-weight:600;color:var(--ink-soft)}
+
+  /* Typography */
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:500;color:var(--ink);margin:0;letter-spacing:-.005em}
+  h1{font-size:4.4rem;line-height:1.04}
+  h2{font-size:2.9rem;line-height:1.1;margin-bottom:1.2rem}
+  h3{font-size:1.55rem;line-height:1.2;font-weight:600}
+  h4{font-size:1.05rem;line-height:1.25;font-weight:600;font-family:var(--sans);text-transform:uppercase;letter-spacing:.12em;color:var(--accent)}
+  p{font-size:1.15rem;line-height:1.55;color:var(--ink-soft);margin:0 0 .9rem}
+  .lede{font-size:1.35rem;line-height:1.5;color:var(--ink-soft);max-width:48em}
+  .kicker{font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:1.2rem}
+  .rule{height:1px;background:var(--rule);margin:1.6rem 0}
+  .rule.accent{background:var(--accent);height:2px;width:64px;margin:1.2rem 0 1.6rem}
+  .small{font-size:.92rem;color:var(--muted)}
+
+  /* Title slide */
+  .title{
+    background:linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-dark-2) 100%);
+    color:#F2EAD9;
+    padding:7% 8%;
+  }
+  .title .chrome{color:#9CA8BE;border-bottom-color:rgba(255,255,255,.08)}
+  .title .chrome .sect{color:#D7CBB1}
+  .title h1{color:#F4ECD9;font-size:5.4rem;line-height:1;letter-spacing:-.01em}
+  .title .sub{font-family:var(--serif);font-style:italic;font-size:1.6rem;color:#D7CBB1;margin-top:1.4rem;max-width:28ch}
+  .title .meta{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;border-top:1px solid rgba(255,255,255,.08);padding-top:1.2rem}
+  .title .meta div{font-family:var(--sans);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:#9CA8BE}
+  .title .meta strong{display:block;color:#F2EAD9;font-weight:500;font-size:1rem;letter-spacing:.04em;text-transform:none;font-family:var(--serif);margin-top:.35rem}
+  .title .footer{border-top-color:rgba(255,255,255,.08);color:#9CA8BE}
+  .title .footer .mark{color:#D7CBB1}
+
+  /* Section dividers */
+  .divider{
+    background:var(--bg-dark);
+    color:#F4ECD9;
+    padding:6% 8%;
+  }
+  .divider .chrome{color:#9CA8BE;border-bottom-color:rgba(255,255,255,.08)}
+  .divider .chrome .sect{color:#D7CBB1}
+  .divider .big-num{
+    font-family:var(--serif);font-weight:300;
+    font-size:11rem;line-height:.9;color:var(--accent);
+    margin-top:auto;
+  }
+  .divider h2{font-size:3.6rem;color:#F4ECD9;max-width:18ch;margin-top:.4rem;font-weight:400}
+  .divider .lede{color:#C8BFA8;margin-top:1.2rem;max-width:36em}
+  .divider .footer{border-top-color:rgba(255,255,255,.08);color:#9CA8BE;margin-top:2.2rem}
+  .divider .footer .mark{color:#D7CBB1}
+
+  /* Two-column layout */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:3.2rem;margin-top:.6rem}
+  .cols .col h3{margin-bottom:.6rem}
+  .cols .col p{font-size:1.05rem}
+
+  /* Cards */
+  .cards{display:grid;gap:1rem;margin-top:.6rem}
+  .cards.five{grid-template-columns:repeat(5,1fr)}
+  .cards.three{grid-template-columns:repeat(3,1fr)}
+  .cards.four{grid-template-columns:repeat(4,1fr)}
+  .card{
+    background:#FBF8F1;border:1px solid var(--rule-soft);border-radius:4px;
+    padding:1.2rem 1.1rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;
+    position:relative;overflow:hidden;
+  }
+  .card .tag{font-family:var(--sans);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .card .name{font-family:var(--serif);font-size:1.15rem;line-height:1.2;color:var(--ink);font-weight:600}
+  .card .desc{font-size:.88rem;line-height:1.45;color:var(--ink-soft)}
+  .card.dark{background:var(--bg-dark);color:#F2EAD9;border-color:transparent}
+  .card.dark .name{color:#F4ECD9}
+  .card.dark .desc{color:#C8BFA8}
+  .card.dark .tag{color:var(--accent-soft)}
+
+  /* Numbered list */
+  ol.steps{list-style:none;counter-reset:s;margin:.6rem 0 0;padding:0}
+  ol.steps li{counter-increment:s;display:grid;grid-template-columns:2.8rem 1fr;gap:1.1rem;padding:.85rem 0;border-top:1px solid var(--rule-soft);align-items:start}
+  ol.steps li:last-child{border-bottom:1px solid var(--rule-soft)}
+  ol.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--serif);font-weight:500;font-size:1.6rem;color:var(--accent);line-height:1}
+  ol.steps li .t{font-family:var(--serif);font-weight:600;font-size:1.1rem;color:var(--ink);margin-bottom:.15rem}
+  ol.steps li .d{font-size:.94rem;color:var(--ink-soft);line-height:1.5}
+
+  /* The paradox bullets */
+  .paradox{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.4rem;margin-top:1.4rem}
+  .paradox .p{padding:1.2rem 1.2rem 1.2rem 1.3rem;border-left:2px solid var(--accent);background:#FBF8F1;border-radius:0 4px 4px 0}
+  .paradox .p .head{font-family:var(--serif);font-weight:600;font-size:1.15rem;color:var(--ink);margin-bottom:.45rem}
+  .paradox .p .body{font-size:.95rem;color:var(--ink-soft);line-height:1.5}
+
+  /* Contrast table */
+  .contrast{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:1rem;border:1px solid var(--rule-soft);border-radius:4px;overflow:hidden}
+  .contrast .col{padding:1.6rem 1.6rem 1.4rem}
+  .contrast .col + .col{border-left:1px solid var(--rule-soft)}
+  .contrast .col.old{background:#F1ECDE}
+  .contrast .col.new{background:#FBF8F1}
+  .contrast .col h4{margin-bottom:1rem}
+  .contrast .col.old h4{color:var(--muted)}
+  .contrast .col ul{margin:0;padding:0;list-style:none}
+  .contrast .col li{padding:.55rem 0;font-size:1rem;color:var(--ink-soft);border-top:1px dashed var(--rule);line-height:1.45}
+  .contrast .col li:first-child{border-top:none}
+  .contrast .col.new li{color:var(--ink)}
+
+  /* Stacked layers (pilot model) */
+  .layers{display:flex;flex-direction:column;gap:.8rem;margin-top:.4rem}
+  .layer{
+    display:grid;grid-template-columns:8rem 1fr 14rem;gap:1.6rem;align-items:center;
+    padding:1.1rem 1.4rem;border-radius:4px;border:1px solid var(--rule-soft);
+    background:#FBF8F1;
+  }
+  .layer .lbl{font-family:var(--serif);font-weight:600;color:var(--accent);font-size:1.05rem;text-transform:uppercase;letter-spacing:.08em}
+  .layer .lbl span{display:block;font-family:var(--sans);font-size:.68rem;letter-spacing:.2em;color:var(--muted);font-weight:600;margin-top:.3rem}
+  .layer .name{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--ink);margin-bottom:.2rem}
+  .layer .desc{font-size:.95rem;color:var(--ink-soft);line-height:1.45}
+  .layer .role{font-size:.82rem;color:var(--muted);font-style:italic;border-left:2px solid var(--rule);padding-left:1rem;line-height:1.4}
+  .layer.l1{border-left:4px solid var(--teal)}
+  .layer.l2{border-left:4px solid var(--accent)}
+  .layer.l3{border-left:4px solid var(--good)}
+
+  /* Risks */
+  .risks{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.6rem;margin-top:.6rem}
+  .risk{padding:1rem 1.2rem;border-top:2px solid var(--accent);background:#FBF8F1;border-radius:0 0 4px 4px}
+  .risk .h{font-family:var(--serif);font-weight:600;font-size:1.05rem;color:var(--ink);margin-bottom:.35rem}
+  .risk .b{font-size:.92rem;color:var(--ink-soft);line-height:1.5}
+  .risk .m{font-size:.85rem;color:var(--ink-soft);line-height:1.45;margin-top:.6rem;padding-top:.6rem;border-top:1px dashed var(--rule)}
+  .risk .m strong{color:var(--accent);font-weight:600;font-family:var(--sans);text-transform:uppercase;letter-spacing:.1em;font-size:.7rem;display:inline-block;margin-right:.4rem}
+
+  /* The ask checklist */
+  .ask{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:.6rem}
+  .ask .box{background:#FBF8F1;border:1px solid var(--rule-soft);border-radius:4px;padding:1.6rem 1.6rem 1.4rem}
+  .ask .box h4{color:var(--accent);margin-bottom:.9rem}
+  .ask .box ul{margin:0;padding:0;list-style:none}
+  .ask .box li{padding:.55rem 0;font-size:1rem;color:var(--ink);border-top:1px dashed var(--rule);line-height:1.45;display:grid;grid-template-columns:1.2rem 1fr;gap:.5rem;align-items:start}
+  .ask .box li:first-child{border-top:none}
+  .ask .box li::before{content:"\2713";color:var(--accent);font-weight:700}
+
+  /* Decide slide */
+  .decide{background:var(--bg-dark);color:#F4ECD9;padding:7% 8%}
+  .decide .chrome{color:#9CA8BE;border-bottom-color:rgba(255,255,255,.08)}
+  .decide .chrome .sect{color:#D7CBB1}
+  .decide .footer{border-top-color:rgba(255,255,255,.08);color:#9CA8BE}
+  .decide .footer .mark{color:#D7CBB1}
+  .decide h1{color:#F4ECD9;font-size:4.4rem;line-height:1.05;max-width:18ch;margin-top:auto}
+  .decide .q{font-family:var(--serif);font-style:italic;color:var(--accent-soft);font-size:1.6rem;margin-top:1.4rem;max-width:34ch}
+  .decide .options{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.2rem}
+  .decide .opt{padding:1.2rem;border:1px solid rgba(255,255,255,.12);border-radius:4px;background:rgba(255,255,255,.03)}
+  .decide .opt .h{font-family:var(--serif);color:#F4ECD9;font-weight:600;font-size:1.15rem;margin-bottom:.4rem}
+  .decide .opt .d{font-size:.9rem;color:#C8BFA8;line-height:1.5}
+
+  /* Industry split */
+  .play{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:.4rem}
+  .play .p{padding:1.6rem;border-radius:4px;background:#FBF8F1;border:1px solid var(--rule-soft);display:flex;flex-direction:column}
+  .play .p.dark{background:var(--bg-dark);border-color:transparent}
+  .play .p .tag{font-family:var(--sans);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--accent);margin-bottom:.6rem}
+  .play .p.dark .tag{color:var(--accent-soft)}
+  .play .p h3{font-size:1.45rem;margin-bottom:.5rem}
+  .play .p.dark h3{color:#F4ECD9}
+  .play .p p{font-size:.98rem;color:var(--ink-soft);margin-bottom:.6rem}
+  .play .p.dark p{color:#C8BFA8}
+  .play .p .who{font-size:.82rem;font-style:italic;color:var(--muted);margin-top:auto;padding-top:.8rem;border-top:1px dashed var(--rule)}
+  .play .p.dark .who{color:#9CA8BE;border-top-color:rgba(255,255,255,.1)}
+
+  /* Why-now boxes */
+  .now{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:.6rem}
+  .now .n{padding:1.4rem;background:#FBF8F1;border-top:3px solid var(--accent);border-radius:0 0 4px 4px}
+  .now .n .h{font-family:var(--serif);font-weight:600;font-size:1.15rem;margin-bottom:.4rem;color:var(--ink)}
+  .now .n .d{font-size:.94rem;color:var(--ink-soft);line-height:1.5}
+  .now .n .meta{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem;font-weight:600}
+
+  /* Notes panel */
+  .notes{
+    position:fixed;left:0;right:0;bottom:0;
+    background:#1a1f29;color:#D7CBB1;
+    border-top:1px solid #2a3140;
+    height:220px;overflow-y:auto;
+    padding:1rem 1.4rem 1.2rem;
+    font-family:var(--sans);font-size:.92rem;line-height:1.55;
+    display:none;
+    z-index:50;
+  }
+  body.notes-open .notes{display:block}
+  .notes .h{font-family:var(--sans);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#7c8699;margin-bottom:.5rem;font-weight:600;display:flex;justify-content:space-between}
+  .notes p{color:#D7CBB1;margin:0 0 .55rem;font-size:.94rem;line-height:1.55}
+  .notes strong{color:#F2EAD9;font-weight:600}
+  .notes em{color:var(--accent-soft);font-style:normal}
+
+  /* HUD */
+  .hud{
+    position:fixed;bottom:14px;right:14px;z-index:60;
+    display:flex;gap:.5rem;font-family:var(--sans);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#9CA8BE
+  }
+  .hud .k{background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.1);color:#D7CBB1;padding:.35rem .6rem;border-radius:3px;cursor:pointer;user-select:none}
+  .hud .k b{color:#F2EAD9}
+  body.notes-open .hud{bottom:234px}
+
+  .progress{position:fixed;left:0;top:0;height:2px;background:var(--accent);z-index:70;transition:width .25s ease}
+
+  /* Print */
+  @media print{
+    html,body{background:#fff}
+    .deck{position:static;display:block}
+    .stage{width:100%;height:auto;aspect-ratio:auto;box-shadow:none;border-radius:0;page-break-after:always}
+    .slide{display:flex !important;position:relative;aspect-ratio:16/9;page-break-inside:avoid}
+    .hud,.notes,.progress{display:none !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<div class="deck" id="deck">
+  <div class="stage" id="stage">
+
+    <!-- 1. TITLE -->
+    <section class="slide title" data-section="">
+      <div class="chrome">
+        <span class="sect">Leadership Decision Brief</span>
+        <span class="num">01</span>
+      </div>
+      <div style="margin-top:auto">
+        <h1>From Hours<br>to Outcomes.</h1>
+        <div class="sub">Rethinking how we price work — and how we measure the people who do it.</div>
+      </div>
+      <div class="meta">
+        <div>Prepared for<strong>Leadership Team</strong></div>
+        <div>Document<strong>Decision Brief, v1</strong></div>
+        <div>Status<strong>For Discussion &amp; Approval</strong></div>
+      </div>
+      <div class="footer"><span class="mark">From Hours to Outcomes</span><span>Confidential — Internal</span></div>
+    </section>
+
+    <!-- 2. SECTION DIVIDER 01 -->
+    <section class="slide divider" data-section="The Problem">
+      <div class="chrome">
+        <span class="sect">Section <span class="dot">·</span> The Problem</span>
+        <span class="num">02</span>
+      </div>
+      <div class="big-num">01</div>
+      <h2>We are about to punish<br>our most efficient people.</h2>
+      <div class="lede">The measurement system we built in the era of billable hours is now structurally at odds with how value gets created.</div>
+      <div class="footer"><span class="mark">From Hours to Outcomes</span><span>Section 01 — The Problem</span></div>
+    </section>
+
+    <!-- 3. THE PARADOX -->
+    <section class="slide" data-section="The Problem">
+      <div class="chrome">
+        <span class="sect">The Problem <span class="dot">·</span> The Paradox</span>
+        <span class="num">03</span>
+      </div>
+      <div class="kicker">The Utilization Paradox</div>
+      <h2>The harder our people get at delivery,<br>the worse they look on paper.</h2>
+      <div class="rule accent"></div>
+      <p class="lede">When efficiency is invisible and hours are the unit of value, the people creating the most leverage post the weakest numbers.</p>
+      <div class="paradox">
+        <div class="p"><div class="head">We sell hours.</div><div class="body">Revenue, pricing, and forecasts all flow from billable time. Hours are how the business breathes.</div></div>
+        <div class="p"><div class="head">We measure hours.</div><div class="body">Utilization is the dominant individual KPI. Promotion, bonus, and standing follow from it.</div></div>
+        <div class="p"><div class="head">AI compresses hours.</div><div class="body">A consultant who uses AI well finishes faster — and quietly hurts their own utilization. The incentive points the wrong way.</div></div>
+      </div>
+      <div class="footer"><span class="mark">From Hours to Outcomes</span><span>01 · The Problem</span></div>
+    </section>
+
+    <!-- 4. WHY NOW -->
+    <section class="slide" data-section="The Problem">
+      <div class="chrome">
+        <span class="sect">The Problem <span class="dot">·</span> Why Now</span>
+        <span class="num">04</span>
+      </div>
+      <div class="kicker">Urgency</div>
+      <h2>The window to choose our move<br>is narrower than it looks.</h2>
+      <div class="rule accent"></div>
+      <div class="now">
+        <div class="n">
+          <div class="meta">Pressure 01</div>
+          <div class="h">AI is compressing delivery, not just augmenting it.</div>
+          <div class="d">Work that used to take a week takes a day. The hours-based price tag follows the work down — slowly at first, then suddenly.</div>
+        </div>
+        <div class="n">
+          <div class="meta">Pressure 02</div>
+          <div class="h">Clients are getting sharper on price-to-value.</div>
+          <div class="d">Buyers are starting to ask why they're paying for time when the deliverable can be produced in a fraction of it. The conversation is shifting from rate cards to results.</div>
+        </div>
+        <div class="n">
+          <div class="meta">Pressure 03</div>
+          <div class="h">Margin compounds quietly — for someone.</div>
+          <div class="d">Firms that don't restructure will see efficiency gains absorbed as short-term margin, then competed away. Whoever changes the unit of sale first sets the new market expectation.</div>
+        </div>
+      </div>
+      <div class="footer"><span class="mark">From Hours to Outcomes</span><span>01 · The Problem</span></div>
+    </section>
+
+    <!-- 5. INDUSTRY LANDSCAPE -->
+    <section class="slide" data-section="The Problem">
+      <div class="chrome">
+        <span class="sect">The Problem <span class="dot">·</span> Industry Landscape</span>
+        <span class="num">05</span>
+      </div>
+      <div class="kicker">What Others Are Doing</div>
+      <h2>Two playbooks are emerging.<br>Only one of them ages well.</h2>
+      <div class="rule accent"></div>
+      <div class="play">
+        <div class="p">
+          <div class="tag">Playbook A · The Margin Play</div>
+          <h3>Pocket the efficiency.</h3>
+          <p>Keep selling hours at standard rates. Use AI internally to deliver faster. Treat the gap between price and effort as discretionary margin — quiet, unshared, undisclosed.</p>
+          <div class="who">Where most firms sit today. Works until a competitor reprices the same deliverable.</div>
+        </div>
+        <div class="p dark">
+          <div class="tag">Playbook B · The Outcome Play</div>
+          <h3>Change the unit of sale.</h3>
+          <p>Productize repeatable work. Price by deliverable, milestone, or measured outcome. Share a defined slice of the value created, and accept that the rate-card era is winding down.</p>
+          <div class="who">Where early movers are heading. Harder to operate, but defensible — and aligned with how buyers are starting to think.</div>
+        </div>
+      </div>
+      <div class="footer"><span class="mark">From Hours to Outcomes</span><span>01 · The Problem</span></div>
+    </section>
+
+    <!-- 6. SECTION DIVIDER 02 -->
+    <section class="slide divider" data-section="The Reframe">
+      <div class="chrome">
+        <span class="sect">Section <span class="dot">·</span> The Reframe</span>
+        <span class="num">06</span>
+      </div>
+      <div class="big-num">02</div>
+      <h2>Measure what we sell,<br>not what we spend.</h2>
+      <div class="lede">Utilization is an input metric in a world where the input is collapsing. The fix is not a better input metric — it is to measure the output we already get paid for.</div>
+      <div class="footer"><span class="mark">From Hours to Outcomes</span><span>Section 02 — The Reframe</span></div>
+    </section>
+
+    <!-- 7. UTILIZATION → ACCOUNTABILITY -->
+    <section class="slide" data-section="The Reframe">
+      <div class="chrome">
+        <span class="sect">The Reframe <span class="dot">·</span> Culture Shift</span>
+        <span class="num">07</span>
+      </div>
+      <div class="kicker">Cultural Shift</div>
+      <h2>From a utilization culture<br>to an accountability culture.</h2>
+      <div class="rule accent"></div>
+      <div class="contrast">
+        <div class="col old">
+          <h4>Utilization Culture</h4>
+          <ul>
+            <li>Rewards presence and billable time.</li>
+            <li>Treats slack as waste, even when it produces leverage.</li>
+            <li>Penalizes the consultant who finishes early.</li>
+            <li>Conflates "busy" with "valuable."</li>
+            <li>Optimizes the input — the meter, not the result.</li>
+          </ul>
+        </div>
+        <div class="col new">
+          <h4>Accountability Culture</h4>
+          <ul>
+            <li>Rewards outcomes delivered and value created.</li>
+            <li>Treats unbilled time as raw material for leverage — assets, IP, capability.</li>
+            <li>Rewards the consultant who finishes early <em>and</em> redirects the gain.</li>
+            <li>Separates effort from contribution.</li>
+            <li>Optimizes the thing the client is actually paying for.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer"><span class="mark">From Hours to Outcomes</span><span>02 · The Reframe</span></div>
+    </section>
+
+    <!-- 8. NEW SCORECARD -->
+    <section class="slide" data-section="The Reframe">
+      <div class="chrome">
+        <span class="sect">The Reframe <span class="dot">·</span> Individual Scorecard</span>
+        <span class="num">08</span>
+      </div>
+      <div class="kicker">The New Employee Scorecard</div>
+      <h2>Five inputs replace one.</h2>
+      <div class="rule accent"></div>
+      <p class="lede" style="margin-bottom:1.4rem">No single number can replace utilization without re-creating its blind spots. A blended scorecard ties individual performance to the dimensions of value the firm actually monetizes.</p>
+      <div class="cards five">
+        <div class="card">
+          <div class="tag">Metric 01</div>
+          <div class="name">Margin Contribution</div>
+          <div class="desc">Profit produced per engagement the person led or materially shaped. Captures pricing discipline and delivery efficiency together.</div>
+        </div>
+        <div class="card">
+          <div class="tag">Metric 02</div>
+          <div class="name">Outcome &amp; Value Delivered</div>
+          <div class="desc">Did the client get what was promised, measured against the success criteria defined at sale? Adoption, quality, and milestone completion.</div>
+        </div>
+        <div class="card">
+          <div class="tag">Metric 03</div>
+          <div class="name">Revenue Influence</div>
+          <div class="desc">Expansions, renewals, and referrals traceable to the person's work. Where downstream revenue points back to them.</div>
+        </div>
+        <div class="card">
+          <div class="tag">Metric 04</div>
+          <div class="name">Reusable Asset Creation</div>
+          <div class="desc">Tools, templates, accelerators, and playbooks that lift the next engagement. Compounding contribution beyond their own time.</div>
+        </div>
+        <div class="card">
+          <div class="tag">Metric 05</div>
+          <div class="name">Capability &amp; IP Development</div>
+          <div class="desc">New practice areas, mentoring, and durable skills brought into the firm. Investment in the bench, not just the books.</div>
+        </div>
+      </div>
+      <p class="small" style="margin-top:1.4rem">Weighting and thresholds will vary by role and tenure. The point is the blend, not the formula.</p>
+      <div class="footer"><span class="mark">From Hours to Outcomes</span><span>02 · The Reframe</span></div>
+    </section>
+
+    <!-- 9. SECTION DIVIDER 03 -->
+    <section class="slide divider" data-section="The Pilot">
+      <div class="chrome">
+        <span class="sect">Section <span class="dot">·</span> The Pilot</span>
+        <span class="num">09</span>
+      </div>
+      <div class="big-num">03</div>
+      <h2>Don't redesign the firm.<br>Run one honest experiment.</h2>
+      <div class="lede">A scoped pilot is the cheapest way to learn whether outcome-based pricing and the new scorecard actually hold up under real client and delivery pressure.</div>
+      <div class="footer"><span class="mark">From Hours to Outcomes</span><span>Section 03 — The Pilot</span></div>
+    </section>
+
+    <!-- 10. PILOT MODEL -->
+    <section class="slide" data-section="The Pilot">
+      <div class="chrome">
+        <span class="sect">The Pilot <span class="dot">·</span> Commercial Model</span>
+        <span class="num">10</span>
+      </div>
+      <div class="kicker">Proposed Pilot Model</div>
+      <h2>A milestone-gated fixed fee,<br>with optional upside.</h2>
+      <div class="rule accent"></div>
+      <p class="lede" style="margin-bottom:1.2rem">Three layers stacked. Each one decouples revenue from hours a little more than the last — without putting the firm on the hook for outcomes it can't control.</p>
+      <div class="layers">
+        <div class="layer l1">
+          <div class="lbl">Layer 01<span>Predictability</span></div>
+          <div>
+            <div class="name">Milestone-Gated Fixed Fee</div>
+            <div class="desc">A single fixed price for the engagement, released in tranches as defined milestones are accepted by the client. Effort drops out of the conversation; what's delivered comes in.</div>
+          </div>
+          <div class="role">Replaces the hour as the unit of sale, without exposing the firm to open-ended outcome risk.</div>
+        </div>
+        <div class="layer l2">
+          <div class="lbl">Layer 02<span>Skin in the Game</span></div>
+          <div>
+            <div class="name">Quality &amp; Adoption Gate</div>
+            <div class="desc">A defined portion of the fixed fee (typically 10–20%) is contingent on a quality or adoption threshold agreed upfront — e.g., the deliverable is signed off, the system is in use, the agreed metric is hit.</div>
+          </div>
+          <div class="role">Signals confidence to the client and aligns delivery teams to landing the work, not just shipping it.</div>
+        </div>
+        <div class="layer l3">
+          <div class="lbl">Layer 03<span>Optional Alignment</span></div>
+          <div>
+            <div class="name">Value-Share Tail</div>
+            <div class="desc">For engagements where downstream value is measurable, a capped share of realized value over a defined window — declared at the outset, not retroactively negotiated.</div>
+          </div>
+          <div class="role">Optional. Used where attribution is genuinely clean. Skipped where it isn't.</div>
+        </div>
+      </div>
+      <div class="footer"><span class="mark">From Hours to Outcomes</span><span>03 · The Pilot</span></div>
+    </section>
+
+    <!-- 11. HOW TO RUN THE PILOT -->
+    <section class="slide" data-section="The Pilot">
+      <div class="chrome">
+        <span class="sect">The Pilot <span class="dot">·</span> Operating Plan</span>
+        <span class="num">11</span>
+      </div>
+      <div class="kicker">How We Run It</div>
+      <h2>One engagement. Side-by-side measurement.<br>Air cover from the top.</h2>
+      <div class="rule accent"></div>
+      <ol class="steps">
+        <li>
+          <div>
+            <div class="t">Pick a single engagement — not a portfolio.</div>
+            <div class="d">A well-scoped piece of work with a willing client and a delivery lead who is bought in. Resist the urge to make it the marquee account; pick something where failure is survivable and learning is fast.</div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <div class="t">Run it parallel to the normal book.</div>
+            <div class="d">No change to existing engagements, pricing, or comp during the pilot. The rest of the firm operates as today; the pilot is fenced off so leadership can read a clean signal.</div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <div class="t">Define the gates in writing — with the client.</div>
+            <div class="d">Milestones, the quality/adoption threshold, the value-share definition if any, and what counts as acceptance. Written, signed, attached to the SOW. Verbal gates are not gates.</div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <div class="t">Track old and new metrics in parallel.</div>
+            <div class="d">Capture utilization, realization, and traditional KPIs alongside the five-part scorecard. The pilot succeeds or fails on whether the new picture is more honest than the old one, not on whether it flatters anyone.</div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <div class="t">Name an executive sponsor — and shield their comp.</div>
+            <div class="d">A senior leader whose annual numbers are not at risk from the experiment. Without that shield, the pilot will be quietly steered back toward whatever protects the comp plan.</div>
+          </div>
+        </li>
+      </ol>
+      <div class="footer"><span class="mark">From Hours to Outcomes</span><span>03 · The Pilot</span></div>
+    </section>
+
+    <!-- 12. SECTION DIVIDER 04 -->
+    <section class="slide divider" data-section="Honest Tradeoffs">
+      <div class="chrome">
+        <span class="sect">Section <span class="dot">·</span> Honest Tradeoffs</span>
+        <span class="num">12</span>
+      </div>
+      <div class="big-num">04</div>
+      <h2>What we'd be taking on,<br>stated plainly.</h2>
+      <div class="lede">There are real reasons most firms haven't done this yet. None of them are reasons to wait — but pretending they aren't there is how the pilot quietly fails.</div>
+      <div class="footer"><span class="mark">From Hours to Outcomes</span><span>Section 04 — Honest Tradeoffs</span></div>
+    </section>
+
+    <!-- 13. RISKS -->
+    <section class="slide" data-section="Honest Tradeoffs">
+      <div class="chrome">
+        <span class="sect">Honest Tradeoffs <span class="dot">·</span> Risks &amp; Caveats</span>
+        <span class="num">13</span>
+      </div>
+      <div class="kicker">Risks We're Taking On</div>
+      <h2>Four places this gets uncomfortable.</h2>
+      <div class="rule accent"></div>
+      <div class="risks">
+        <div class="risk">
+          <div class="h">Partner &amp; leadership comp is still pegged to hours.</div>
+          <div class="b">The people deciding whether the pilot continues are paid on the system the pilot is challenging. That is not a footnote — it is the central political risk.</div>
+          <div class="m"><strong>Mitigation</strong> Sponsor with shielded comp; explicit pre-commitment that pilot results do not feed individual scorecards mid-experiment.</div>
+        </div>
+        <div class="risk">
+          <div class="h">A dual-system transition fatigues the org.</div>
+          <div class="b">Running two measurement frames in parallel is operationally heavier than either alone. Finance, staffing, and delivery all have to hold both pictures in their head.</div>
+          <div class="m"><strong>Mitigation</strong> Strict scope: one engagement, one quarter of dual reporting, a defined sunset date for one of the two systems after the review.</div>
+        </div>
+        <div class="risk">
+          <div class="h">Attribution is genuinely hard.</div>
+          <div class="b">"Outcome delivered" and "revenue influenced" are easier to write on a slide than to compute. Two honest people will disagree on who created what value.</div>
+          <div class="m"><strong>Mitigation</strong> Define attribution rules in writing before the engagement starts; accept some directional judgment; resist the temptation to over-quantify.</div>
+        </div>
+        <div class="risk">
+          <div class="h">Some clients can't buy this way.</div>
+          <div class="b">Procurement processes in many buyers are still built around rate cards, T&amp;M ceilings, and headcount-based purchasing. Outcome-based contracts simply do not fit some paper trails.</div>
+          <div class="m"><strong>Mitigation</strong> Choose a pilot client whose procurement function can transact this way. Don't try to convert a hostile buyer as part of the experiment.</div>
+        </div>
+      </div>
+      <div class="footer"><span class="mark">From Hours to Outcomes</span><span>04 · Honest Tradeoffs</span></div>
+    </section>
+
+    <!-- 14. THE ASK -->
+    <section class="slide" data-section="The Ask">
+      <div class="chrome">
+        <span class="sect">The Ask <span class="dot">·</span> Decision</span>
+        <span class="num">14</span>
+      </div>
+      <div class="kicker">The Ask</div>
+      <h2>Approve one pilot,<br>under defined terms.</h2>
+      <div class="rule accent"></div>
+      <div class="ask">
+        <div class="box">
+          <h4>What we're asking for</h4>
+          <ul>
+            <li>Authorization for one outcome-priced pilot engagement.</li>
+            <li>An executive sponsor with comp shielded from the pilot's outcome.</li>
+            <li>Approval to run the new five-part scorecard in parallel to existing KPIs, for the pilot team only.</li>
+            <li>A two-quarter checkpoint with a binary decision: scale, adapt, or stop.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h4>What success looks like</h4>
+          <ul>
+            <li>The engagement is delivered profitably under the milestone-gated fee.</li>
+            <li>The quality/adoption gate is hit on schedule, without renegotiation.</li>
+            <li>The new scorecard surfaces signal the old one missed — in either direction.</li>
+            <li>The pilot team would choose to work this way again.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer"><span class="mark">From Hours to Outcomes</span><span>05 · The Ask</span></div>
+    </section>
+
+    <!-- 15. DECIDE -->
+    <section class="slide decide" data-section="The Ask">
+      <div class="chrome">
+        <span class="sect">Decision <span class="dot">·</span> Today</span>
+        <span class="num">15</span>
+      </div>
+      <h1>One pilot.<br>Two quarters.<br>An honest read.</h1>
+      <div class="q">"Do we approve one outcome-priced engagement, with a shielded sponsor and a defined checkpoint?"</div>
+      <div class="options">
+        <div class="opt">
+          <div class="h">Approve</div>
+          <div class="d">Authorize the pilot under the terms on the previous slide. Name the sponsor in the next two weeks.</div>
+        </div>
+        <div class="opt">
+          <div class="h">Refine</div>
+          <div class="d">Approve in principle; adjust scope, success criteria, or sponsor structure before commit.</div>
+        </div>
+        <div class="opt">
+          <div class="h">Decline</div>
+          <div class="d">Stay on the current model. Revisit when an external catalyst forces the conversation — and accept we'll be reacting, not choosing.</div>
+        </div>
+      </div>
+      <div class="footer"><span class="mark">From Hours to Outcomes</span><span>End of Brief</span></div>
+    </section>
+
+  </div>
+</div>
+
+<!-- Speaker Notes -->
+<aside class="notes" id="notes">
+  <div class="h"><span id="notesTitle">Speaker notes</span><span><b>N</b> to hide · <b>←/→</b> to navigate</span></div>
+  <div id="notesBody"></div>
+</aside>
+
+<!-- HUD -->
+<div class="hud">
+  <div class="k" id="prevBtn"><b>←</b> Prev</div>
+  <div class="k" id="nextBtn">Next <b>→</b></div>
+  <div class="k" id="notesBtn"><b>N</b> Notes</div>
+  <div class="k" id="fsBtn"><b>F</b> Fullscreen</div>
+  <div class="k"><span id="counter">1 / 15</span></div>
+</div>
+
+<script>
+  // Speaker notes — keyed by slide index (0-based)
+  const NOTES = [
+    // 1 — Title
+    `<p><strong>Opening.</strong> Keep it short. This is a decision brief, not a survey of the landscape. We are here to make a specific call about whether we run one pilot.</p>
+     <p><em>Tone setter:</em> "I want to land one decision today. We can debate the broader strategy after, but the decision is on slide 14."</p>`,
+    // 2 — Divider 01
+    `<p>Frame the section in one breath: "Before we talk about what to do, I want us to be honest about the problem we already have. It is not future — it is operating right now."</p>`,
+    // 3 — Paradox
+    `<p><strong>Crisp three-beat.</strong> Walk the three boxes left to right; do not editorialize between them. The slide does the work.</p>
+     <p>Land the punchline with one sentence: <em>"We have built a system in which our best people post our worst numbers."</em></p>
+     <p>If someone pushes back with "utilization isn't the only thing we measure," concede the point and pivot: <em>"True — but it is the one that drives staffing, comp conversations, and the room's gut feel. The rest sit on top of it."</em></p>`,
+    // 4 — Why now
+    `<p><strong>Urgency without alarm.</strong> The point is not that the sky is falling; the point is that the order in which firms move matters, and the cost of moving second is higher than the cost of moving first.</p>
+     <p>If asked for proof points: avoid quoting numbers you can't defend. The argument stands on logic. <em>"You don't need a study to feel this. Talk to any senior delivery lead about what AI is doing to their week."</em></p>`,
+    // 5 — Industry
+    `<p><strong>Two playbooks, not a spectrum.</strong> Don't get drawn into nuance here — you want leadership to feel the binary.</p>
+     <p>Acknowledge openly that Playbook A is profitable in the short term. That is what makes it tempting. The argument is about where it leaves us in 18–24 months when buyers have repriced the work for us.</p>
+     <p>If pushed on which playbook competitors are running: deflect cleanly. <em>"I don't want this to become a discussion about other firms. The question is which playbook we want to be running."</em></p>`,
+    // 6 — Divider 02
+    `<p>Transition language: "The fix is not finding a cleverer way to measure hours. It is to stop using hours as the proxy and measure the thing we're actually paid for."</p>`,
+    // 7 — Culture shift
+    `<p><strong>Don't read the table.</strong> Pick one row that lands hard for this audience — usually the "consultant who finishes early" line — and dwell on it.</p>
+     <p>The honest version: utilization culture isn't wrong, it was right for the era it was built in. The work it measures is the work that has now collapsed. We are not blaming the past; we are noticing the present.</p>`,
+    // 8 — Scorecard
+    `<p><strong>This is the meat of the deck.</strong> Spend time here. Walk the five cards.</p>
+     <p>Pre-empt the obvious objection: <em>"Why not just one number?"</em> Because the failure mode of utilization is precisely that it collapsed five things into one. Replacing it with a different single metric (revenue per head, outcomes shipped) reintroduces the same blind spots in a new shape.</p>
+     <p>If asked about weighting: be honest. <em>"We will not know the right weights until we run a pilot. That's part of what the pilot is for."</em> Do not get pulled into designing the comp formula on the call.</p>`,
+    // 9 — Divider 03
+    `<p>"We are not asking the firm to remake itself. We are asking for one bounded experiment, with clear gates, and a date by which we decide what to do with what we learn."</p>`,
+    // 10 — Pilot model
+    `<p><strong>Walk the three layers slowly.</strong> The audience needs to see that each layer is doing distinct work.</p>
+     <p><em>Layer 01</em> — fixed-fee solves the immediate problem (we stop selling time). <em>Layer 02</em> — quality/adoption gate is what makes it credible to the client and disciplining to us. <em>Layer 03</em> — value share is optional and only where attribution is genuinely clean. If someone asks "what about pure outcome-only pricing?" — that's Layer 03 with a number that's too aggressive. We are not proposing it.</p>
+     <p>Numbers in parentheses (10–20%) are illustrative. Don't anchor on them in debate.</p>`,
+    // 11 — Operating plan
+    `<p><strong>The sponsor point is the one that will sink the pilot if we get it wrong.</strong> Do not soften it. If we put a sponsor in whose bonus is at risk, the pilot will be steered.</p>
+     <p>"Run it parallel" is also load-bearing — we are not proposing to convert anything else mid-stream. Reassure the room on that.</p>`,
+    // 12 — Divider 04
+    `<p>"I want to spend a slide on the reasons most firms haven't done this. They are real. None of them are reasons not to start — but knowing them is how we keep the pilot honest."</p>`,
+    // 13 — Risks
+    `<p><strong>Do not skip a risk.</strong> If you skip one, the room will assume you don't see it.</p>
+     <p>The comp risk is the one to lean into first — it is the one leadership privately knows about and is waiting to see whether you will name. Naming it earns you credibility for the rest of the conversation.</p>
+     <p>On attribution: be willing to say <em>"this is genuinely hard and we will get it partly wrong."</em> That is the answer that lands.</p>`,
+    // 14 — The Ask
+    `<p><strong>This is the close.</strong> Do not paraphrase the slide — read it.</p>
+     <p>If the room tries to expand the ask ("can we do two pilots?" or "can we change comp now?"), resist. The discipline of the ask is the ask. One pilot, shielded sponsor, two quarters, binary checkpoint.</p>
+     <p>Have the names of two candidate engagements and one candidate sponsor in your back pocket. Don't volunteer them unless asked.</p>`,
+    // 15 — Decide
+    `<p><strong>End on the question, not on a thank-you slide.</strong> Read the question out loud. Then stop talking.</p>
+     <p>If the room is silent for ten seconds, that's fine. Let them sit with it. The three options on screen are there so no one feels forced into a binary — but the goal is Approve or Refine, not Decline-by-default.</p>
+     <p>If decision is deferred: lock a date. <em>"Can we put the decision on the agenda for the next leadership meeting?"</em> Don't leave without a date.</p>`,
+  ];
+
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const notesEl = document.getElementById('notesBody');
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  let idx = 0;
+
+  function render(){
+    slides.forEach((s,i)=>s.classList.toggle('active', i===idx));
+    notesEl.innerHTML = NOTES[idx] || '<p class="small">No notes.</p>';
+    counter.textContent = `${idx+1} / ${slides.length}`;
+    progress.style.width = `${((idx+1)/slides.length)*100}%`;
+    // Update hash for deep-linking
+    history.replaceState(null,'',`#${idx+1}`);
+  }
+  function go(n){ idx = Math.max(0, Math.min(slides.length-1, n)); render(); }
+  function next(){ go(idx+1) }
+  function prev(){ go(idx-1) }
+
+  document.addEventListener('keydown', e=>{
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    switch(e.key){
+      case 'ArrowRight':
+      case 'PageDown':
+      case ' ':
+      case 'l': next(); break;
+      case 'ArrowLeft':
+      case 'PageUp':
+      case 'h': prev(); break;
+      case 'Home': go(0); break;
+      case 'End': go(slides.length-1); break;
+      case 'n':
+      case 'N': document.body.classList.toggle('notes-open'); break;
+      case 'f':
+      case 'F':
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+        break;
+      case 'Escape':
+        if (document.body.classList.contains('notes-open')) document.body.classList.remove('notes-open');
+        break;
+    }
+  });
+
+  document.getElementById('prevBtn').onclick = prev;
+  document.getElementById('nextBtn').onclick = next;
+  document.getElementById('notesBtn').onclick = ()=>document.body.classList.toggle('notes-open');
+  document.getElementById('fsBtn').onclick = ()=>{
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  };
+
+  // Click left/right edge to navigate (presenter clicker feel)
+  document.getElementById('stage').addEventListener('click', e=>{
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    if (x < rect.width * 0.35) prev();
+    else if (x > rect.width * 0.65) next();
+  });
+
+  // Restore from hash
+  const h = parseInt((location.hash||'').replace('#',''),10);
+  if (!isNaN(h) && h>=1 && h<=slides.length) idx = h-1;
+
+  render();
+</script>
+</body>
+</html>
