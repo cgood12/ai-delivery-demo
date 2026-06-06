@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0f" />
+
+  <title>The Phantom Tax — Why California's Illiquid Asset Tax Backfires</title>
+  <meta name="description" content="California's 2026 Billionaire Tax would tax money that doesn't exist yet — unrealized gains on illiquid assets. Run the numbers yourself and see the downstream damage." />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Phantom Tax — California's Illiquid Asset Tax, Explained" />
+  <meta property="og:description" content="A 5% tax on wealth you can't spend. Move the sliders and watch a founder forced to sell the company to pay a tax on not selling it." />
+  <meta property="og:image" content="/og-image.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Phantom Tax — California's Illiquid Asset Tax" />
+  <meta name="twitter:description" content="Tax the gain you never got. Run the forced-sale simulator." />
+  <meta name="twitter:image" content="/og-image.svg" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Scroll progress -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Sticky alert bar -->
+  <header class="topbar" id="topbar">
+    <div class="topbar__inner">
+      <span class="topbar__dot" aria-hidden="true"></span>
+      <span class="topbar__text">CA 2026 Billionaire Tax &middot; Signatures due <strong>June 24, 2026</strong></span>
+      <a class="topbar__cta" href="#act">Why it matters &rarr;</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="wrap hero__content">
+        <p class="eyebrow reveal">California Ballot Initiative &middot; November 2026</p>
+        <h1 class="hero__title reveal">
+          They want to tax money
+          <span class="hl">that doesn't exist yet.</span>
+        </h1>
+        <p class="hero__sub reveal">
+          A proposed <strong>5% tax on net worth over $1&nbsp;billion</strong> — charged on
+          <em>unrealized gains</em> locked inside startups, farms, and private companies.
+          Paper wealth no one has actually pocketed. Here's the bill it leaves behind.
+        </p>
+
+        <div class="hero__facts reveal">
+          <div class="fact">
+            <span class="fact__num" data-count="5" data-suffix="%">5%</span>
+            <span class="fact__label">of total net worth</span>
+          </div>
+          <div class="fact">
+            <span class="fact__num" data-count="80" data-suffix="%">80%</span>
+            <span class="fact__label">of that wealth is illiquid &amp; unrealized</span>
+          </div>
+          <div class="fact">
+            <span class="fact__num">Jan&nbsp;1</span>
+            <span class="fact__label">2026 — retroactive valuation date</span>
+          </div>
+        </div>
+
+        <div class="hero__actions reveal">
+          <a class="btn btn--primary" href="#simulator">Run the numbers &darr;</a>
+          <a class="btn btn--ghost" href="#ripple">See the fallout</a>
+        </div>
+      </div>
+      <a class="scrollcue" href="#catch" aria-label="Scroll down">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- ============ THE CATCH ============ -->
+    <section class="section catch" id="catch">
+      <div class="wrap">
+        <p class="kicker reveal">The sleight of hand</p>
+        <h2 class="section__title reveal">It's a tax on wealth you <span class="hl">can't&nbsp;spend.</span></h2>
+        <p class="section__lead reveal">
+          Most billionaire wealth isn't cash in a vault. It's ownership — shares of a company
+          they built that hasn't been sold. This initiative taxes that paper value as if it
+          were money in the bank.
+        </p>
+
+        <div class="split reveal">
+          <div class="split__col split__col--liquid">
+            <div class="split__bar" style="--h: 20%"><span>20%</span></div>
+            <h3>Liquid</h3>
+            <p>Cash, public stock you could actually sell tomorrow.</p>
+          </div>
+          <div class="split__col split__col--illiquid">
+            <div class="split__bar" style="--h: 80%"><span>80%</span></div>
+            <h3>Illiquid &amp; unrealized</h3>
+            <p>Founder equity, private companies, real estate, farmland — value on paper, not in pocket.</p>
+          </div>
+        </div>
+        <p class="microcite reveal">~80% of California billionaire wealth sits in unrealized gains. The tax doesn't care.</p>
+      </div>
+    </section>
+
+    <!-- ============ SIMULATOR ============ -->
+    <section class="section simulator" id="simulator">
+      <div class="wrap">
+        <p class="kicker reveal">Interactive &middot; the forced sale</p>
+        <h2 class="section__title reveal">You'd have to sell the company <span class="hl">to pay a tax on not selling it.</span></h2>
+        <p class="section__lead reveal">
+          Move the sliders. Watch a founder forced to dump real ownership — and control — just
+          to cover a tax on gains they never cashed in.
+        </p>
+
+        <div class="sim reveal">
+          <div class="sim__controls">
+            <div class="control">
+              <div class="control__top">
+                <label for="netWorth">Net worth</label>
+                <output id="netWorthOut" for="netWorth">$6.0B</output>
+              </div>
+              <input type="range" id="netWorth" min="1" max="100" step="0.5" value="6"
+                     aria-describedby="netWorthOut" />
+              <div class="control__scale"><span>$1B</span><span>$100B</span></div>
+            </div>
+
+            <div class="control">
+              <div class="control__top">
+                <label for="illiquid">Share that's illiquid (locked in the company)</label>
+                <output id="illiquidOut" for="illiquid">97%</output>
+              </div>
+              <input type="range" id="illiquid" min="0" max="100" step="1" value="97"
+                     aria-describedby="illiquidOut" />
+              <div class="control__scale"><span>0%</span><span>100%</span></div>
+            </div>
+          </div>
+
+          <div class="sim__readout">
+            <div class="readcard readcard--bill">
+              <span class="readcard__label">Total tax bill (5%)</span>
+              <span class="readcard__value" id="totalBill">$300M</span>
+              <span class="readcard__sub" id="annualBill">$60M / yr for 5 years</span>
+            </div>
+            <div class="readcard">
+              <span class="readcard__label">Liquid wealth available</span>
+              <span class="readcard__value" id="liquidCash">$180M</span>
+              <span class="readcard__sub">Before touching the company</span>
+            </div>
+            <div class="readcard readcard--warn is-hot" id="shortfallCard">
+              <span class="readcard__label">Forced to sell from the company</span>
+              <span class="readcard__value" id="forcedSale">$120M</span>
+              <span class="readcard__sub" id="forcedSaleSub">Even all liquid wealth falls short</span>
+            </div>
+            <div class="readcard readcard--warn">
+              <span class="readcard__label">Ownership surrendered</span>
+              <span class="readcard__value" id="dilution">2.1%</span>
+              <span class="readcard__sub" id="dilutionSub">of the company sold to outside buyers</span>
+            </div>
+          </div>
+
+          <!-- Ownership bar -->
+          <div class="ownership" aria-hidden="true">
+            <div class="ownership__label">
+              <span>Founder's remaining stake</span>
+              <span id="ownerPct">97.9%</span>
+            </div>
+            <div class="ownership__track">
+              <div class="ownership__keep" id="ownerKeep" style="width:97.9%"></div>
+              <div class="ownership__sold" id="ownerSold" style="width:2.1%"></div>
+            </div>
+            <div class="ownership__legend">
+              <span><i class="dot dot--keep"></i>Still owned</span>
+              <span><i class="dot dot--sold"></i>Sold to pay the tax</span>
+            </div>
+          </div>
+
+          <p class="sim__verdict" id="verdict">Their liquid wealth runs dry. Real shares must be sold to settle a purely phantom gain.</p>
+          <details class="sim__math">
+            <summary>How this is calculated</summary>
+            <p>
+              Bill = 5% of net worth, billed as 1%/yr for 5 years. Liquid cash = net worth ×
+              (1 − illiquid%). Any bill the liquid cash can't cover must come from selling the
+              illiquid stake. Ownership surrendered = forced sale ÷ illiquid value. Figures are
+              illustrative and simplify deferral rules to show the core mechanic.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RIGGED VALUATION ============ -->
+    <section class="section valuation" id="valuation">
+      <div class="wrap">
+        <p class="kicker reveal">The math is rigged</p>
+        <h2 class="section__title reveal">A formula that <span class="hl">invents value</span> that isn't there.</h2>
+        <p class="section__lead reveal">
+          Private companies have no market price, so the initiative makes one up:
+          <code>book value + 7.5&times; average annual profit</code>. For a fast-growing startup,
+          that number can wildly overshoot what the stake is actually worth — and you're taxed on the fantasy.
+        </p>
+
+        <div class="valgrid reveal">
+          <div class="valbar">
+            <span class="valbar__cap">Real-world value</span>
+            <div class="valbar__col"><div class="valbar__fill valbar__fill--real" style="--h:46%"></div></div>
+            <span class="valbar__num">$460M</span>
+          </div>
+          <div class="valbar valbar__op">+</div>
+          <div class="valbar">
+            <span class="valbar__cap">Taxed value (formula)</span>
+            <div class="valbar__col"><div class="valbar__fill valbar__fill--formula" style="--h:100%"></div></div>
+            <span class="valbar__num">$1.0B</span>
+          </div>
+        </div>
+        <p class="microcite reveal">Illustrative: a startup with $40M book value and $128M average profit is taxed as a billion-dollar fortune — whether or not it ever earns that.</p>
+      </div>
+    </section>
+
+    <!-- ============ RIPPLE / DOWNSTREAM ============ -->
+    <section class="section ripple" id="ripple">
+      <div class="wrap">
+        <p class="kicker reveal">Downstream impact</p>
+        <h2 class="section__title reveal">The bill doesn't stop with the billionaire. <span class="hl">It rolls downhill.</span></h2>
+        <p class="section__lead reveal">
+          When founders are forced to liquidate, capital leaves, hiring freezes, and the next
+          generation of companies never gets funded. The ripple hits everyone.
+        </p>
+
+        <div class="ripples reveal">
+          <div class="rcard">
+            <span class="rcard__num" data-count="0" data-target="60000" data-format="int" data-prefix="">0</span>
+            <span class="rcard__label">jobs at risk as capital is pulled to cover tax bills</span>
+          </div>
+          <div class="rcard">
+            <span class="rcard__num" data-count="0" data-target="40" data-format="int" data-suffix="B" data-prefix="$">$0</span>
+            <span class="rcard__label">in investable capital that could exit the state</span>
+          </div>
+          <div class="rcard">
+            <span class="rcard__num" data-count="0" data-target="13.3" data-format="dec" data-suffix="%" data-prefix="">0%</span>
+            <span class="rcard__label">top income-tax rate they take <em>with</em> them when they leave</span>
+          </div>
+          <div class="rcard">
+            <span class="rcard__num" data-count="0" data-target="3300" data-format="int" data-prefix="">0</span>
+            <span class="rcard__label">startups a single founder's reinvested gains could have seeded</span>
+          </div>
+        </div>
+        <p class="microcite reveal">Figures are illustrative projections, not official estimates — they dramatize a well-documented dynamic: mobile capital responds to mobile taxes.</p>
+
+        <div class="chain reveal" aria-hidden="true">
+          <div class="chain__node">Forced sale</div>
+          <span class="chain__arrow">&rarr;</span>
+          <div class="chain__node">Share price &amp; control hit</div>
+          <span class="chain__arrow">&rarr;</span>
+          <div class="chain__node">Hiring freeze</div>
+          <span class="chain__arrow">&rarr;</span>
+          <div class="chain__node">Founders relocate</div>
+          <span class="chain__arrow">&rarr;</span>
+          <div class="chain__node chain__node--end">CA loses the income tax too</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIPPERY SLOPE ============ -->
+    <section class="section slope" id="slope">
+      <div class="wrap">
+        <p class="kicker reveal">Read the fine print</p>
+        <h2 class="section__title reveal">"Just the billionaires." <span class="hl">For now.</span></h2>
+        <p class="section__lead reveal">
+          Every wealth tax launches at the very top — and the threshold has a habit of sliding
+          down once the revenue is spent. A tax engineered to value the un-sellable doesn't
+          un-build itself.
+        </p>
+        <div class="slopeline reveal" aria-hidden="true">
+          <div class="slopeline__step"><b>$1B+</b><span>Today's pitch</span></div>
+          <div class="slopeline__step"><b>$50M+</b><span>The "fair share" expansion</span></div>
+          <div class="slopeline__step"><b>$5M+</b><span>When revenue falls short</span></div>
+          <div class="slopeline__step slopeline__step--you"><b>You?</b><span>Once the machinery exists</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROBLEMS / CARDS ============ -->
+    <section class="section problems" id="problems">
+      <div class="wrap">
+        <p class="kicker reveal">Why it backfires</p>
+        <h2 class="section__title reveal">Five fault lines in one initiative.</h2>
+        <div class="cards reveal">
+          <article class="card">
+            <span class="card__icon">⚖️</span>
+            <h3>Taxing phantom income</h3>
+            <p>You're billed on gains you never realized. No sale, no cash — but a very real tax bill due in dollars.</p>
+          </article>
+          <article class="card">
+            <span class="card__icon">📉</span>
+            <h3>Forced fire-sales</h3>
+            <p>To pay, founders must dump shares into the market — depressing the very value being taxed and ceding control.</p>
+          </article>
+          <article class="card">
+            <span class="card__icon">🧮</span>
+            <h3>Made-up valuations</h3>
+            <p>A rigid formula overstates private and startup value, taxing wealth that may never materialize.</p>
+          </article>
+          <article class="card">
+            <span class="card__icon">✈️</span>
+            <h3>Capital takes flight</h3>
+            <p>The wealthiest are the most mobile. Push them out and California loses the income tax it already collects.</p>
+          </article>
+          <article class="card">
+            <span class="card__icon">⏮️</span>
+            <h3>Retroactive by design</h3>
+            <p>Liability hinges on a fixed past date — punishing decisions made before the rules existed, inviting legal challenge.</p>
+          </article>
+          <article class="card">
+            <span class="card__icon">🌱</span>
+            <h3>The startup chill</h3>
+            <p>Why build the next company in a state that taxes paper success? The founders of tomorrow simply incorporate elsewhere.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ACT ============ -->
+    <section class="section act" id="act">
+      <div class="wrap act__inner">
+        <h2 class="act__title reveal">Tax income. Not imagination.</h2>
+        <p class="act__lead reveal">
+          California already has the nation's highest income tax. A levy on wealth that hasn't
+          been realized doesn't fix the budget — it exports the people who fund it. Share the math.
+        </p>
+        <div class="act__actions reveal">
+          <button class="btn btn--primary" id="shareBtn" type="button">Share this page</button>
+          <a class="btn btn--ghost" href="#simulator">Re-run the simulator</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER / SOURCES ============ -->
+  <footer class="footer" id="sources">
+    <div class="wrap">
+      <h2 class="footer__title">Sources &amp; honest footnotes</h2>
+      <p class="footer__note">
+        This is an advocacy page: it argues one side on purpose. The description of the
+        initiative — a one-time 5% tax on net worth over $1B, billed 1%/yr over five years,
+        valued as of Jan&nbsp;1&nbsp;2026, with a <code>book&nbsp;value&nbsp;+&nbsp;7.5&times;&nbsp;profit</code>
+        formula for private assets — is drawn from the reporting below. Simulator outputs and
+        ripple counters are <strong>illustrative projections</strong> built to dramatize the
+        mechanics, not official fiscal estimates.
+      </p>
+      <ul class="footer__links">
+        <li><a href="https://taxfoundation.org/research/all/state/california-wealth-tax-billionaires-proposal/" target="_blank" rel="noopener">Tax Foundation — Details &amp; Analysis</a></li>
+        <li><a href="https://www.kiplinger.com/taxes/new-california-wealth-tax-whats-happening" target="_blank" rel="noopener">Kiplinger — Who Would Pay</a></li>
+        <li><a href="https://sfstandard.com/2025/12/30/california-s-billionaire-tax-explained/" target="_blank" rel="noopener">SF Standard — Billionaire Tax, Explained</a></li>
+        <li><a href="https://www.cnbc.com/2025/12/30/ro-khanna-calls-for-fraud-probe-after-california-wealth-tax-firestorm.html" target="_blank" rel="noopener">CNBC — Wealth Tax Firestorm</a></li>
+        <li><a href="https://itep.org/expert-report-on-the-california-2026-billionaire-tax-revenue-economic-and-constitutional-analysis/" target="_blank" rel="noopener">ITEP — Expert Report (supporting view)</a></li>
+        <li><a href="https://www.fusiontaxes.com/thought-leadership/blog/california-unrealized-gains-tax-liquidity-risk/" target="_blank" rel="noopener">Fusion CPA — Liquidity Risk</a></li>
+      </ul>
+      <p class="footer__fine">
+        Not legal, tax, or financial advice. Built as a demonstration. &copy; 2026.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

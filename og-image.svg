@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#11111a"/>
+      <stop offset="1" stop-color="#0a0a0f"/>
+    </linearGradient>
+    <linearGradient id="hot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff3b30"/>
+      <stop offset=".6" stop-color="#ff7a45"/>
+      <stop offset="1" stop-color="#ffc24b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="0%" r="70%">
+      <stop offset="0" stop-color="#ff3b30" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#ff3b30" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <text x="64" y="120" font-family="ui-sans-serif,system-ui,Arial" font-size="26" font-weight="700"
+        letter-spacing="6" fill="#ff7a45">CALIFORNIA 2026 BILLIONAIRE TAX</text>
+  <text x="60" y="270" font-family="ui-sans-serif,system-ui,Arial" font-size="92" font-weight="800" fill="#f5f5fa">They want to tax</text>
+  <text x="60" y="375" font-family="ui-sans-serif,system-ui,Arial" font-size="92" font-weight="800" fill="#f5f5fa">money that</text>
+  <text x="60" y="480" font-family="ui-sans-serif,system-ui,Arial" font-size="92" font-weight="800" fill="url(#hot)">doesn't exist yet.</text>
+  <text x="64" y="560" font-family="ui-sans-serif,system-ui,Arial" font-size="30" font-weight="500" fill="#b8b8c8">A 5% tax on unrealized gains. Run the forced-sale simulator.</text>
+</svg>
